@@ -22,7 +22,8 @@ Our features are based on JIRA stories/bugs, and as such, we will name the branc
 
 CHANGED FOR CODE
 
-```$ git fetch
+```
+$ git fetch
 $ git checkout –b LOP-332 origin/master –-no-track
 ```
 
