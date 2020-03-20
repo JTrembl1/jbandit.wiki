@@ -20,8 +20,9 @@ The branching strategy is based on a modified version of the Branch Per Feature 
 
 Our features are based on JIRA stories/bugs, and as such, we will name the branches accordingly. In the JIRA agile dashboard, move your assigned story from To Do to In Progress. Your branches are always based on master.  Features and branches are named LOP-<feature#> where <feature#> is a 3 or 4 digit number (e.g. LOP-332).
 
-` $ git fetch`
-` $ git checkout –b LOP-332 origin/master –-no-track`
+CHANGED FOR CODE
+` $ git fetch
+$ git checkout –b LOP-332 origin/master –-no-track`
 
 
 This creates a local branch that does not track any remote branch.  The –-no-track option makes sure that the branch does not track master. If you want your local branch to track the corresponding remote branch,  do a push with a -u option (only need to use the -u once).
