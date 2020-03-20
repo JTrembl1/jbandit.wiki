@@ -94,9 +94,9 @@ From time to time, we may run into the situation where we have merged unstable c
 Once the features in the RC are deemed stable, it is ready to be merged to master. Ideally we would wait to do this until after the translations are in, but since that can take a week or more, we have made this compromise. The RC should still be 100% feature stable.
 
 
-`$ git checkout master
-`$ git pull
-`$ git merge origin/rc-sprint-<current sprint number>[-<rcversion>]
+`$ git checkout master`
+`$ git pull`
+`$ git merge origin/rc-sprint-<current sprint number>[-<rcversion>]`
 
 # Release Workflow
 ## Generate Translations
