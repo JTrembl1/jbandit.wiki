@@ -78,11 +78,11 @@ Once the feature has been tested and approved on the test stack, PV will PV will
 
 From time to time, we may run into the situation where we have merged unstable code to our RC and are not able to stabilize it by sprint end. This is an event that must be recognized as early in the sprint as possible. We cannot wait until the last day of the sprint to declare an RC as too unstable. When this happens, we create a new RC for the sprint, and re-merge stable features to this RC. The new RC is fully regressed, and this is why we must detect the need for the new RC early in the sprint as possible.
 
-`$ git checkout master`
-`$ git pull`
-`$ git checkout -b rc-sprint-<current sprint number>[-<rcversion>] --no-track`
-`$ git push -u origin rc-sprint-<current sprint number>[-<rcversion>]`
-``
+` $ git checkout master`
+` $ git pull`
+` $ git checkout -b rc-sprint-<current sprint number>[-<rcversion>] --no-track`
+` $ git push -u origin rc-sprint-<current sprint number>[-<rcversion>]`
+` `
 ` # Merge desired features to new RC branch`
 ` $ git merge origin/stable-feature1`
 ` $ git merge origin/stable-feature2 `
@@ -94,9 +94,9 @@ From time to time, we may run into the situation where we have merged unstable c
 Once the features in the RC are deemed stable, it is ready to be merged to master. Ideally we would wait to do this until after the translations are in, but since that can take a week or more, we have made this compromise. The RC should still be 100% feature stable.
 
 
-`$ git checkout master`
-`$ git pull`
-`$ git merge origin/rc-sprint-<current sprint number>[-<rcversion>]`
+` $ git checkout master`
+` $ git pull`
+` $ git merge origin/rc-sprint-<current sprint number>[-<rcversion>]`
 
 # Release Workflow
 ## Generate Translations
@@ -105,19 +105,19 @@ Update translation files
 
 If there is new text that needs to be translated for the release, the language yml files need to be sent to the translators.  Create a branch off of the RC for integrating new translated text.
 
-`$ git checkout master`
-`$ git pull`
-`$ git checkout –b translations-1.2.3 --no-track`
+` $ git checkout master`
+` $ git pull`
+` $ git checkout –b translations-1.2.3 --no-track`
 
 Create stubs in the non-English language yml files with the English text for the new strings. The script utilizes the i18n-tasks gem, and the version we've been using to generate is 0.9.4.
 
-`$ ./translation_stubs.sh`
+` $ ./translation_stubs.sh`
 
 Two zipped language files containing the .yml files will then be generated in the config/locales/ directory. Send these two files to the translation coordinator, who will send to the translators.  It takes typically 3 to 5 days to get them back. When the translated files are received, simply replace all the .yml files with the new ones (do this on the translation branch). Then, merge the branch into master and have PV test on staging (pushing to master will deploy to staging). 
 
-`$ git checkout master`
-`$ git merge –-no-ff origin/translations-1.2.3`
-`$ git push origin master`
+` $ git checkout master`
+` $ git merge –-no-ff origin/translations-1.2.3`
+` $ git push origin master`
 
 Any translation issues should be fixed on the translations branch and merged into master. 
 
