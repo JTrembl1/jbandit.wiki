@@ -153,7 +153,7 @@ $ git push origin master --tags
 ```
 Note: we are using an annotated tag so that we have additional information about who created the tag. This helps preserve the history.
 
-Part 2 of the release process is to update the production stack on AWS. See the Deployment via Hubot (Floyd) document for these steps.
+Part 2 of the release process is to update the production stack on AWS. See the  (Floyd) document for these steps.
 It is important that the image that gets tagged in quay.io is the image that was built off of the version of master that is tagged on Github during part 1. 
 Post Sprint
 
