@@ -78,16 +78,16 @@ Once the feature has been tested and approved on the test stack, PV will PV will
 
 From time to time, we may run into the situation where we have merged unstable code to our RC and are not able to stabilize it by sprint end. This is an event that must be recognized as early in the sprint as possible. We cannot wait until the last day of the sprint to declare an RC as too unstable. When this happens, we create a new RC for the sprint, and re-merge stable features to this RC. The new RC is fully regressed, and this is why we must detect the need for the new RC early in the sprint as possible.
 
-` $ git checkout master`
-` $ git pull`
-` $ git checkout -b rc-sprint-<current sprint number>[-<rcversion>] --no-track`
-` $ git push -u origin rc-sprint-<current sprint number>[-<rcversion>]`
-` `
-` # Merge desired features to new RC branch`
-` $ git merge origin/stable-feature1`
-` $ git merge origin/stable-feature2 `
-` ...`
-` $ git push`
+`$ git checkout master`
+`$ git pull`
+`$ git checkout -b rc-sprint-<current sprint number>[-<rcversion>] --no-track`
+`$ git push -u origin rc-sprint-<current sprint number>[-<rcversion>]`
+
+`# Merge desired features to new RC branch`
+`$ git merge origin/stable-feature1`
+`$ git merge origin/stable-feature2`
+`...`
+`$ git push`
 
 ##Sprint End
 
