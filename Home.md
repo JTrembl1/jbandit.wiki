@@ -7,13 +7,13 @@ The branching strategy is based on a modified version of the Branch Per Feature 
 * Merge regularly into a throw-away integration branch for developers to test with other developing features. (e.g., dev-sprint-31)
 * A release candidate branch is created off master and gets all completed features merged into it; it is recreated from master at the end of every sprint (e.g., rc-sprint-31, rc-sprint-32, etc). Manual/automatic testing is done on the RC branch.
 * Once the RC branch is stable and deemed releasable, it is frozen to await any pending translations. This is typically the end of the sprint.
-** If we arrive near the end of the sprint and it is likely that we cannot stabilize the RC, a new RC branch is cut from master. This would have a name like rc-sprint-31-2. The team merges the stable feature branches into this new RC. The new RC is regressed for bugs and becomes our forward moving release branch. This process can be repeated until the team has a stable RC.
-** The numbering for the rc will start as rc-sprint-31, and any additional branches will add a -# as a suffix, start with rc-sprint-31-2 and increment by one, if necessary.  rc-sprint-31-3 would be next.
+* * If we arrive near the end of the sprint and it is likely that we cannot stabilize the RC, a new RC branch is cut from master. This would have a name like rc-sprint-31-2. The team merges the stable feature branches into this new RC. The new RC is regressed for bugs and becomes our forward moving release branch. This process can be repeated until the team has a stable RC.
+* * The numbering for the rc will start as rc-sprint-31, and any additional branches will add a -# as a suffix, start with rc-sprint-31-2 and increment by one, if necessary.  rc-sprint-31-3 would be next.
 * RC is merged to master. This is not ideal, but since translations can take a week or more, and we need last sprints features to continue on with the current sprints work, we have made this compromise. Although translations are not yet ready, the features should be 100% stable.
 * Once translations are in, they are integrated with master on their own branch. Once these are verified, they are merged to master.
 * Master is tagged for release and released.
 * New sprint branches are cut from master. Master can be merged down (or rebased) into an long-standing feature branch (an epic or a feature that is being carried across sprints).
-** The previous sprint branches can be deleted. Features that were merged to master (through the RC) can be deleted as well. Pro-tip: if we do this through the Github UI, the branches can be undeleted.
+* * The previous sprint branches can be deleted. Features that were merged to master (through the RC) can be deleted as well. Pro-tip: if we do this through the Github UI, the branches can be undeleted.
 
 # Feature Workflow
 ## Start new feature
@@ -33,17 +33,17 @@ This can be done immediately after creating the branch or after doing work on th
 
 Checkout the feature branch if you are not currently on it.
 
-` $ git checkout LOP-901
+` $ git checkout LOP-901`
 
 Pull from the remote often if others are working on this feature to get their changes and avoid conflicts.
 
-` $ git pull origin LOP-901
+` $ git pull origin LOP-901`
 
 Do work.  Make changes. Test locally.  Commit changes.  Push changes to the remote.
 
-`$ git add <files to stage for commit>
-`$ git commit –m “my wonderful changes”
-`$ git push origin LOP-901
+`$ git add <files to stage for commit>`
+`$ git commit –m “my wonderful changes”`
+`$ git push origin LOP-901`
 
 ## Test your feature on the dev integration stack
 
@@ -82,7 +82,7 @@ From time to time, we may run into the situation where we have merged unstable c
 `$ git pull`
 `$ git checkout -b rc-sprint-<current sprint number>[-<rcversion>] --no-track`
 `$ git push -u origin rc-sprint-<current sprint number>[-<rcversion>]`
-`
+``
 ` # Merge desired features to new RC branch`
 ` $ git merge origin/stable-feature1`
 ` $ git merge origin/stable-feature2 `
